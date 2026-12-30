@@ -6,7 +6,7 @@ image: ../../assets/images/geonaut/desert.jpg
 imageAlt: "Sand dunes under a blue sky"
 background: "#f39c12"
 text: black
-order: 2
+order: 3
 link: https://travel.kupfer.es
 ---
 

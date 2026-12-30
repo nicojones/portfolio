@@ -6,7 +6,7 @@ image: ../../assets/images/inline-edit/install.png
 imageAlt: "Installer window: drag Scayla Companion App to Applications"
 background: "#2980b9"
 text: white
-order: 3
+order: 4
 link: https://stage-aws.scayla.com/companion-app
 ---
 
