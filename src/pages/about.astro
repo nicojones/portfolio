@@ -1,0 +1,68 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { Content } from "../content/about.md";
+import { SITE } from "../data/site";
+
+/** Three lines. The words in each line take turns. */
+const LINES = [["web developer"], ["and", "+"], ["mathe\u00admatician", "teacher", "traveler"]];
+---
+
+<Layout
+  title={`About ${SITE.name}`}
+  description="Nico Kupfer is a web developer and mathematician, and often somewhere in the Alps with a tent."
+  structuredData={{
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    url: `${SITE.url}/about`,
+    mainEntity: { "@type": "Person", "@id": `${SITE.url}/#nico`, name: SITE.name, url: `${SITE.url}/` }
+  }}
+>
+  <h1 class="jumbo enter">
+    {
+      LINES.map((words, line) => (
+        <span class="line">
+          {words.map((word, index) => (
+            <span class:list={["word", { shown: index === 0 }]}>
+              {line === 2 ? <Fragment><span class="accent">{word}</span>.</Fragment> : word}
+            </span>
+          ))}
+        </span>
+      ))
+    }
+  </h1>
+  <div class="row"><div class="text prose enter" style="--step:2"><Content /></div></div>
+</Layout>
+
+<script>
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    let turn = 0;
+    setInterval(() => {
+      turn++;
+      for (const line of document.querySelectorAll("h1 .line")) {
+        [...line.children].forEach((word, index) => word.classList.toggle("shown", index === turn % line.children.length));
+      }
+    }, 5000);
+  }
+</script>
+
+<style>
+  h1 {
+    margin: 16vh auto 20vh;
+    text-align: center;
+  }
+
+  .line {
+    display: grid;
+    justify-items: center;
+  }
+
+  .word {
+    grid-area: 1 / 1;
+    opacity: 0;
+    transition: 0.4s;
+  }
+
+  .word.shown {
+    opacity: 1;
+  }
+</style>

@@ -1,0 +1,184 @@
+:root {
+  --red: #b71540;
+  --black: #050505;
+  --white: #fff;
+  --content-width: 650px;
+  /* From 60px on a phone to 120px on a wide screen. */
+  --jumbo: clamp(60px, calc(60px + 60 * (100vw - 400px) / 800), 120px);
+  --jumbo-line: clamp(72px, calc(72px + 36 * (100vw - 400px) / 800), 108px);
+  --body-text: clamp(15px, calc(15px + 5 * (100vw - 400px) / 800), 20px);
+}
+
+/* Parts of a page slide in when it opens. All of it is over after 0.3 seconds. */
+.enter {
+  animation: enter 0.2s ease-out calc(var(--step, 0) * 20ms) backwards;
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    translate: -40px 0;
+  }
+}
+
+html {
+  background: var(--page, var(--black));
+  font-size: 20px;
+  overflow-x: hidden;
+}
+
+body {
+  color: var(--page-text, var(--white));
+  font-family: Manrope, "Helvetica Neue", sans-serif;
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: clip;
+}
+
+h1, h2, h3, h4, strong, b {
+  font-weight: 800;
+}
+
+h2 {
+  font-size: 60px;
+}
+
+a {
+  color: var(--red);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+}
+
+hr {
+  border: 0 solid;
+  border-bottom-width: 2px;
+}
+
+img {
+  height: auto;
+  max-width: 100%;
+}
+
+::selection {
+  background-color: var(--red);
+  color: var(--white);
+}
+
+.accent {
+  color: var(--red);
+}
+
+.jumbo {
+  font-size: var(--jumbo);
+  font-weight: 800;
+  line-height: var(--jumbo-line);
+}
+
+.row {
+  font-size: var(--body-text);
+  margin: 0 auto;
+  width: calc(100% - 10rem);
+}
+
+/* The width every text has. */
+.text {
+  margin: 0 auto;
+  max-width: var(--content-width);
+  width: 90%;
+}
+
+.prose {
+  text-align: justify;
+}
+
+.prose p {
+  margin: 4rem auto;
+}
+
+.prose :is(h1, h2, h3, h4) {
+  text-align: left;
+}
+
+.prose a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.prose a:hover {
+  text-decoration: none;
+}
+
+.prose img,
+.prose video {
+  display: block;
+  margin: 0 auto;
+  max-height: clamp(400px, calc(400px + 200 * (100vw - 500px) / 700), 600px);
+  max-width: 100%;
+  object-fit: contain;
+  width: auto;
+}
+
+.prose iframe {
+  border: 0;
+  display: block;
+  height: 400px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.prose iframe.video {
+  aspect-ratio: 16 / 9;
+  height: auto;
+}
+
+/* The canvas demos need a mouse. Phones get the recording next to them. */
+.prose iframe.demo + p {
+  display: none;
+}
+
+@media (min-width: 1200px) {
+  .prose .wide,
+  .prose iframe.demo {
+    margin-left: calc((var(--content-width) - 1100px) / 2);
+    width: 1100px;
+  }
+
+  .prose .wide img {
+    max-height: none;
+  }
+}
+
+@media (max-width: 650px) {
+  .row {
+    width: 95%;
+  }
+
+  .prose {
+    text-align: left;
+  }
+
+  .prose iframe.demo {
+    display: none;
+  }
+
+  .prose iframe.demo + p {
+    display: block;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

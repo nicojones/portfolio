@@ -1,0 +1,129 @@
+---
+import { Image, getImage } from "astro:assets";
+import { render, type CollectionEntry } from "astro:content";
+import Layout from "../layouts/Layout.astro";
+import BackTitle from "./BackTitle.astro";
+import external from "../assets/icons/external.svg?raw";
+import { SITE, type Section } from "../data/site";
+
+interface Props {
+  section: Section;
+  post: CollectionEntry<Section>;
+}
+
+const { section, post } = Astro.props;
+const { title, summary, description, image, imageAlt, background, text, link } = post.data;
+const { Content } = await render(post);
+// Small pictures are not enlarged, only cut to the same shape.
+const width = Math.min(1200, image.width, Math.floor((image.height * 1200) / 630));
+const height = Math.round((width * 630) / 1200);
+const shared = await getImage({ src: image, width, height, fit: "cover", format: "jpg", background: "#fff", layout: "none" });
+const hasStrava = post.body?.includes("strava-embed-placeholder");
+---
+
+<Layout
+  title={`${title} by ${SITE.name}`}
+  description={description}
+  colors={{ background, text }}
+  image={{ src: shared.src, width, height, alt: imageAlt }}
+>
+  <div id="progress" aria-hidden="true"></div>
+  <article class="row">
+    <BackTitle href={`/${section}`}>
+      {title}
+      <Fragment slot="below">
+        <strong class="summary">{summary}</strong>
+        {link && (
+          <a class="link" href={link} target="_blank" rel="noopener">
+            {link}
+            <Fragment set:html={external} />
+          </a>
+        )}
+      </Fragment>
+    </BackTitle>
+    <div class="text enter" style="--step:2">
+      <Image
+        class="main-image"
+        src={image}
+        alt={imageAlt}
+        widths={[500, 1000, 1500, 2000]}
+        sizes="(min-width: 1000px) 1000px, 100vw"
+        loading="eager"
+        fetchpriority="high"
+      />
+      <div class="prose"><Content /></div>
+      <hr />
+      <a class="back" href={`/${section}`}>go back</a>
+    </div>
+  </article>
+  {hasStrava && <script is:inline async src="https://strava-embeds.com/embed.js"></script>}
+</Layout>
+
+<script>
+  const bar = document.querySelector<HTMLElement>("#progress")!;
+  const update = () => {
+    const length = document.documentElement.scrollHeight - innerHeight;
+    bar.style.transform = `scaleX(${length > 0 ? scrollY / length : 0})`;
+  };
+  addEventListener("scroll", update, { passive: true });
+  addEventListener("resize", update);
+  update();
+</script>
+
+<style>
+  #progress {
+    background: var(--page-text);
+    box-shadow: 0 0 8px #333;
+    height: 3px;
+    inset: 0 0 auto;
+    position: fixed;
+    transform: scaleX(0);
+    transform-origin: left;
+    z-index: 10;
+  }
+
+  .summary {
+    font-size: 30px;
+    line-height: 1.33;
+  }
+
+  .link {
+    margin-top: -1rem;
+    color: inherit;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+    transition: 0.4s;
+  }
+
+  .link:hover {
+    transform: translateX(20px);
+  }
+
+  .link :global(svg) {
+    height: 20px;
+    margin-left: 12px;
+    opacity: 0.5;
+    vertical-align: -4px;
+    width: 20px;
+  }
+
+  .link :global(svg g) {
+    fill: currentColor;
+  }
+
+  .main-image {
+    display: block;
+    height: 50vh;
+    max-width: none;
+    object-fit: cover;
+    width: min(1000px, 100vw);
+  }
+
+  .back {
+    color: inherit;
+    display: block;
+    font-size: 30px;
+    margin: 30px 0 3rem;
+    text-align: center;
+  }
+</style>

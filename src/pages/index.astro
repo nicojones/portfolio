@@ -1,0 +1,220 @@
+---
+import { Image } from "astro:assets";
+import Layout from "../layouts/Layout.astro";
+import { CARDS, HOME } from "../data/home";
+import { PROFILES, SITE } from "../data/site";
+
+const person = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": `${SITE.url}/#nico`,
+      name: SITE.name,
+      url: `${SITE.url}/`,
+      image: `${SITE.url}/share.png`,
+      sameAs: PROFILES
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE.url}/#website`,
+      name: SITE.name,
+      url: `${SITE.url}/`,
+      inLanguage: "en",
+      publisher: { "@id": `${SITE.url}/#nico` }
+    }
+  ]
+};
+---
+
+<Layout title={HOME.title} description={HOME.description} structuredData={person} home>
+  <div class="page">
+    <div class="wrapper">
+      <h1>Hey, I'm <span class="accent">Nico</span></h1>
+      <p>{HOME.intro}</p>
+      <nav id="cards" aria-label="Pages">
+        {
+          CARDS.map((card, index) => (
+            <a class="card enter" style={`--step:${index}`} href={card.url} {...(card.url.startsWith("http") && { target: "_blank", rel: "noopener" })}>
+              <div class="content">
+                <Image
+                  src={card.image}
+                  alt={card.alt}
+                  height={175}
+                  width={Math.round((175 * card.image.width) / card.image.height)}
+                  layout="fixed"
+                  quality={75}
+                  loading="eager"
+                  fetchpriority={index < 3 ? "high" : "auto"}
+                />
+                <h2 class="accent">{card.name}</h2>
+                <small>{card.text}</small>
+              </div>
+            </a>
+          ))
+        }
+      </nav>
+    </div>
+  </div>
+</Layout>
+
+<script>
+  // The light on the cards follows the mouse.
+  const cards = document.querySelector<HTMLElement>("#cards")!;
+  cards.addEventListener("mousemove", (event) => {
+    for (const card of cards.children as HTMLCollectionOf<HTMLElement>) {
+      const { left, top } = card.getBoundingClientRect();
+      card.style.setProperty("--mouse-x", `${event.clientX - left}px`);
+      card.style.setProperty("--mouse-y", `${event.clientY - top}px`);
+    }
+  });
+</script>
+
+<style>
+  .page {
+    align-items: center;
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+  }
+
+  .wrapper {
+    max-width: 916px;
+    padding-bottom: 1rem;
+    width: 90vw;
+  }
+
+  h1 {
+    font-size: 60px;
+    line-height: 1.366;
+    margin: 1rem 0 0;
+  }
+
+  p {
+    color: rgb(255 255 255 / 0.75);
+    margin: 0 0 1.25rem;
+  }
+
+  #cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  #cards:hover .card::after {
+    opacity: 1;
+  }
+
+  .card {
+    background: rgb(255 255 255 / 0.1);
+    border-radius: 10px;
+    height: 300px;
+    position: relative;
+    width: min(350px, calc(33.33333% - 12px));
+  }
+
+  .card:hover {
+    text-decoration: none;
+  }
+
+  .card::before,
+  .card::after {
+    border-radius: inherit;
+    content: "";
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+    position: absolute;
+    transition: opacity 0.5s;
+  }
+
+  .card::before {
+    background: radial-gradient(500px circle at var(--mouse-x) var(--mouse-y), rgb(255 255 255 / 0.16), transparent 40%);
+    z-index: 3;
+  }
+
+  .card::after {
+    background: radial-gradient(600px circle at var(--mouse-x) var(--mouse-y), rgb(255 255 255 / 0.4), transparent 40%);
+    z-index: 1;
+  }
+
+  .card:hover::before {
+    opacity: 1;
+  }
+
+  .content {
+    align-items: center;
+    background: rgb(23 23 23);
+    border-radius: inherit;
+    display: flex;
+    flex-direction: column;
+    inset: 1px;
+    padding: 10px;
+    position: absolute;
+    z-index: 2;
+  }
+
+  img {
+    filter: grayscale(0.8);
+    height: 175px;
+    object-fit: contain;
+    transition: 0.5s;
+  }
+
+  h2 {
+    font-size: 42px;
+    line-height: 1;
+    margin: 30px 0 0;
+    transition: 0.4s;
+  }
+
+  small {
+    color: rgb(255 255 255 / 0.6);
+    font-size: 17px;
+    font-weight: 800;
+    margin-top: 6px;
+    opacity: 0;
+    transition: 0.4s;
+  }
+
+  .card:hover img,
+  .card:focus-visible img {
+    filter: none;
+  }
+
+  .card:hover h2,
+  .card:focus-visible h2 {
+    transform: translateY(-10px);
+  }
+
+  .card:hover small,
+  .card:focus-visible small {
+    opacity: 1;
+    transform: translateY(-6px);
+  }
+
+  @media (max-width: 800px) {
+    .card {
+      width: calc(50% - 6px);
+    }
+
+    h2 {
+      margin-top: 20px;
+    }
+
+    small {
+      opacity: 1;
+    }
+  }
+
+  @media (max-width: 450px) {
+    .card {
+      width: 100%;
+    }
+
+    h1 {
+      line-height: 1.2;
+      margin-bottom: 0.5rem;
+    }
+  }
+</style>
