@@ -68,6 +68,14 @@ And the owner of the business can see how the month went.
 
 </div>
 
+Staff are on their feet all day, so we're building an iPhone app too.
+
+<div class="wide">
+
+![Three screens of the iPhone app with today's dogs and bookings, the grooming calendar, and the messages with customers](../../assets/images/barkbase/iphone.png)
+
+</div>
+
 ## For the dog owners
 
 Every business has its own address, logo and colors. Dog owners book, pay and update their dog's details from their phone.
