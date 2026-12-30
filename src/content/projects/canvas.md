@@ -6,7 +6,7 @@ image: ../../assets/images/canvas/pool.png
 imageAlt: "Pool table with a game in progress"
 background: "#c0392b"
 text: white
-order: 5
+order: 6
 link: https://github.com/nicojones
 ---
 

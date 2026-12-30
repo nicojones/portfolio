@@ -6,7 +6,7 @@ image: ../../assets/images/mih/day-night.png
 imageAlt: "Map of the Pacific in day and night, with a trip along the west coast"
 background: "#9b59b6"
 text: white
-order: 4
+order: 5
 link: https://mumimhere.com/
 ---
 
