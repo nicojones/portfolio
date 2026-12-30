@@ -29,7 +29,7 @@ const hasStrava = post.body?.includes("strava-embed-placeholder");
     <BackTitle href={`/${section}`}>
       {title}
       <Fragment slot="below">
-        <strong>{summary}</strong>
+        <strong class="summary">{summary}</strong>
         {link && (
           <a class="link" href={link} target="_blank" rel="noopener">
             {link}
@@ -79,7 +79,13 @@ const hasStrava = post.body?.includes("strava-embed-placeholder");
     z-index: 10;
   }
 
+  .summary {
+    font-size: 30px;
+    line-height: 1.33;
+  }
+
   .link {
+    margin-top: -1rem;
     color: inherit;
     font-weight: 800;
     overflow-wrap: anywhere;
