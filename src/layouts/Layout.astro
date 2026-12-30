@@ -30,6 +30,8 @@ const fontFace = `@font-face{font-family:Manrope;font-style:normal;font-weight:2
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {/* Bing Webmaster Tools checks this tag again from time to time, so it has to stay. */}
+    <meta name="msvalidate.01" content="27FE85C027F851437FFB77A8F55DB562" />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <link rel="preload" href={font} as="font" type="font/woff2" crossorigin />
     <style is:inline set:html={fontFace} />
