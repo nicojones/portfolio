@@ -1,0 +1,102 @@
+---
+import "../styles/global.css";
+import font from "../assets/fonts/manrope-latin.woff2?url";
+import Stars from "../components/Stars.astro";
+import { SITE } from "../data/site";
+
+interface Props {
+  title: string;
+  description: string;
+  /** Hide the "nico kupfer" link to the homepage. */
+  home?: boolean;
+  noindex?: boolean;
+  /** Colours of a post, which has no stars. */
+  colors?: { background: string; text: string };
+  /** Picture shown when the page is shared. */
+  image?: { src: string; width: number; height: number; alt: string };
+  structuredData?: object;
+}
+
+const { title, description, home = false, noindex = false, colors, structuredData } = Astro.props;
+const image = Astro.props.image ?? { src: "/share.png", width: 1200, height: 630, alt: "Nico Kupfer" };
+const canonical = new URL(Astro.url.pathname.replace(/(index)?\.html$/, ""), SITE.url).href;
+const fontFace = `@font-face{font-family:Manrope;font-style:normal;font-weight:200 800;font-display:swap;src:url(${font}) format("woff2")}`;
+---
+
+<!doctype html>
+<html lang="en" style={colors && `--page:${colors.background};--page-text:${colors.text}`}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <link rel="preload" href={font} as="font" type="font/woff2" crossorigin />
+    <style is:inline set:html={fontFace} />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content={colors?.background ?? "#050505"} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(image.src, SITE.url).href} />
+    <meta property="og:image:width" content={String(image.width)} />
+    <meta property="og:image:height" content={String(image.height)} />
+    <meta property="og:image:alt" content={image.alt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {structuredData && <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData).replace(/</g, "\\u003c")} />}
+  </head>
+  <body>
+    {!home && (
+      <a id="name-logo" href="/" aria-label="Nico Kupfer, homepage">
+        nico<i>.</i>kupfer<i class="end">.es/</i>
+      </a>
+    )}
+    <main><slot /></main>
+    {!colors && <Stars />}
+  </body>
+</html>
+
+<style>
+  #name-logo {
+    color: inherit;
+    font-family: monospace;
+    left: calc(100% - 17rem);
+    position: fixed;
+    text-align: center;
+    top: 5rem;
+    transition: 0.4s;
+    width: 13rem;
+    z-index: 5;
+  }
+
+  #name-logo i {
+    font-style: normal;
+    opacity: 0;
+    transition: 0.4s;
+  }
+
+  #name-logo .end {
+    position: absolute;
+  }
+
+  #name-logo:hover {
+    text-decoration: none;
+    transform: translateX(-1rem);
+  }
+
+  #name-logo:hover i {
+    opacity: 1;
+  }
+
+  @media (max-width: 650px) {
+    #name-logo {
+      left: calc(50% - 6.5rem);
+      top: 1.25rem;
+    }
+  }
+</style>

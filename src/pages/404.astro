@@ -1,0 +1,116 @@
+---
+import { Image } from "astro:assets";
+import Layout from "../layouts/Layout.astro";
+import astronaut from "../assets/images/astro/astro1.gif";
+import rocket from "../assets/images/astro/rocket.gif";
+import { SITE } from "../data/site";
+---
+
+<Layout title={`Page not found, ${SITE.name}`} description="This page does not exist." noindex>
+  <Image class="object astronaut" src={astronaut} alt="" width={300} layout="none" />
+  <Image class="object rocket" src={rocket} alt="" width={400} layout="none" />
+  <div class="page" data-black-hole>
+    <h1 class="jumbo">not found</h1>
+    <div class="box"><div class="hole"><span></span><span></span><span></span><span></span></div></div>
+    <a href="/">go back</a>
+  </div>
+</Layout>
+
+<style>
+  .page {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 100vh;
+  }
+
+  h1 {
+    margin: 0;
+    opacity: 0.4;
+  }
+
+  a {
+    color: inherit;
+    opacity: 0.6;
+  }
+
+  .object {
+    animation: circle linear infinite, fall 30s forwards;
+    left: 50%;
+    position: fixed;
+    top: 50%;
+  }
+
+  .astronaut {
+    --size: 150px;
+    animation-direction: reverse, normal;
+    animation-duration: 12s, 30s;
+  }
+
+  .rocket {
+    --size: 200px;
+    animation-duration: 10s, 30s;
+  }
+
+  @keyframes circle {
+    from { rotate: 0turn; }
+    to { rotate: 1turn; }
+  }
+
+  /* From an orbit around the black hole into the middle of it. */
+  @keyframes fall {
+    from { transform: translateX(calc(var(--size) * -2)); transform-origin: calc(var(--size) * 2) center; width: var(--size); }
+    to { transform: none; width: 0; }
+  }
+
+  .box {
+    display: grid;
+    height: 300px;
+    place-items: center;
+    width: 300px;
+  }
+
+  .hole,
+  .hole span {
+    background: linear-gradient(#0a0808, #333, #000);
+    border-radius: 50%;
+  }
+
+  .hole {
+    animation: spin 4s linear infinite, grow 15s ease forwards;
+    height: 300px;
+    position: relative;
+    width: 300px;
+  }
+
+  .hole span {
+    inset: 0;
+    position: absolute;
+  }
+
+  .hole span:nth-child(1) { filter: blur(5px); }
+  .hole span:nth-child(2) { filter: blur(10px); }
+  .hole span:nth-child(3) { filter: blur(25px); }
+  .hole span:nth-child(4) { filter: blur(50px); }
+
+  .hole::after {
+    background: #0a0808;
+    border-radius: 50%;
+    content: "";
+    inset: 8px 13px 14px 12px;
+    position: absolute;
+  }
+
+  @keyframes spin {
+    to { rotate: 1turn; }
+  }
+
+  @keyframes grow {
+    from { scale: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .object { display: none; }
+  }
+</style>

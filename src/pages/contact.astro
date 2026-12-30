@@ -1,0 +1,91 @@
+---
+import Layout from "../layouts/Layout.astro";
+import BackTitle from "../components/BackTitle.astro";
+import { SITE } from "../data/site";
+import cv from "../assets/icons/file-heart.svg?raw";
+import file from "../assets/icons/file.svg?raw";
+import github from "../assets/icons/github.svg?raw";
+import linkedin from "../assets/icons/linkedin.svg?raw";
+import email from "../assets/icons/email.svg?raw";
+import youtube from "../assets/icons/youtube.svg?raw";
+
+const clean = (svg: string) => svg.replace(/<\?xml[^>]*\?>/, "");
+---
+
+<Layout
+  title={`Contact ${SITE.name}`}
+  description="How to reach Nico Kupfer: email, LinkedIn, GitHub and YouTube, plus a CV in English and German."
+>
+  <div class="row">
+    <BackTitle href="/">I'm glad it piqued<br />your interest</BackTitle>
+    <div class="text">
+      <h2>Feel free to get in touch through any of these:</h2>
+      <ul>
+        <li><a href="/cv/NicolasKupfer-CV.pdf" target="_blank"><Fragment set:html={clean(cv)} />My current CV</a></li>
+        <li><a href="/cv/NicolasKupfer-Lebenslauf.pdf" target="_blank" hreflang="de"><Fragment set:html={clean(file)} /><span lang="de">Mein Lebenslauf (Deutsch)</span></a></li>
+        <li><a href="https://github.com/nicojones" target="_blank" rel="me noopener"><Fragment set:html={clean(github)} />GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/nico-kupfer/" target="_blank" rel="me noopener"><Fragment set:html={clean(linkedin)} />LinkedIn</a></li>
+        <li>
+          {/* The hidden letters keep address collectors away. */}
+          <span class="item" title="Select it to copy the address">
+            <Fragment set:html={clean(email)} /><span>nic<i>.potato</i>o@kupfer.es</span>
+          </span>
+        </li>
+        <li><a href="https://www.youtube.com/@NicoKupfer" target="_blank" rel="me noopener"><Fragment set:html={clean(youtube)} />YouTube</a></li>
+      </ul>
+    </div>
+  </div>
+</Layout>
+
+<style>
+  .row {
+    padding-bottom: 3rem;
+  }
+
+  h2 {
+    font-size: 2em;
+    margin: 0.67em 0;
+  }
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  li {
+    margin-top: 20px;
+  }
+
+  a,
+  .item {
+    align-items: center;
+    color: inherit;
+    display: inline-flex;
+    gap: 20px;
+    transition: 0.4s;
+  }
+
+  a {
+    text-decoration: underline;
+  }
+
+  a:hover {
+    text-decoration: none;
+    transform: translateX(20px);
+  }
+
+  ul :global(svg) {
+    fill: #888;
+    height: 40px;
+    width: 40px;
+  }
+
+  ul :global(svg path) {
+    fill: inherit;
+  }
+
+  i {
+    display: none;
+  }
+</style>
