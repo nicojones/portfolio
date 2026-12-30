@@ -1,67 +1,91 @@
 ---
 title: "Barkbase"
 summary: "All pet services in one system"
-description: "Barkbase runs dog groomers, daycares, holiday care and dog training in one system. What it does, with screenshots."
+description: "Barkbase is software for dog groomers, daycares, boarding and dog trainers. What it does, with screenshots."
 image: ../../assets/images/barkbase/dogs.png
-imageAlt: "Barkbase list of dogs, each with a drawing of its breed, its owner, size and age"
+imageAlt: "List of dogs in Barkbase, each with a drawing of its breed, its owner, size and age"
 background: "#9b4a16"
 text: white
 order: 1
 link: https://barkbase.app
 ---
 
-Barkbase is the software that dog businesses run their day on: grooming salons, daycares, holiday care and trainers. Bookings, prices, payments, messages and staff schedules are all in the same place, and it's used by real businesses and their customers every day.
+Barkbase is software for businesses that look after dogs: grooming salons, daycares, boarding and trainers. They use it for bookings, prices, payments, messages and staff schedules.
 
 The screenshots of the app show Furry Friends, a dog company we made up to test things.
 
 ## For the staff
 
-A daycare opens the day board in the morning and sees which dogs are coming, in which pack, and who has arrived.
+Groomers see their week in one calendar. The striped part after each appointment is kept free before the next dog comes in.
 
 <div class="wide">
 
-![Daycare day board with a pack of seven dogs expected today](../../assets/images/barkbase/daycare.png)
+![Calendar with a week of grooming appointments, breaks and the time between them](../../assets/images/barkbase/bookings.png)
 
 </div>
 
-Dogs that stay overnight have their own board, with the medication and tasks for each day.
+The price of a groom depends on the size and coat of the dog. The appointment shows the extras, the total and whether it's been paid.
 
 <div class="wide">
 
-![Holiday care board with one dog staying overnight and its medication at 8:00](../../assets/images/barkbase/holiday-care.png)
+![Grooming appointment for Daldy with two extras, a total of CHF 90 and a button to pay on the card reader](../../assets/images/barkbase/grooming.png)
 
 </div>
 
-For groomers, the price depends on the size and coat of the dog, and an appointment goes step by step from check-in to payment.
+In a daycare, the day board shows which dogs are coming, which pack they're in and who has already arrived.
 
 <div class="wide">
 
-![Grooming appointment for Daldy with add-ons, a total of CHF 90 and a button to pay on the reader](../../assets/images/barkbase/grooming.png)
+![Daycare day board with a pack of seven dogs, five of them already there](../../assets/images/barkbase/daycare.png)
 
 </div>
 
-During the day, staff take photos and send them to the owner in a report.
+Dogs that stay overnight have their own board. Daldy gets her medicine at 8:00, so it's on the list for that day.
 
-![Photo album with six photos of dogs, to add to the report of the day](../../assets/images/barkbase/photos.png)
+<div class="wide">
 
-## For the owners
+![Boarding day board with one dog staying overnight and its medicine at 8:00](../../assets/images/barkbase/holiday-care.png)
 
-Every business has its own address, logo and colors, so its customers never notice Barkbase. They book, pay and keep their dog's details up to date from their phone.
+</div>
+
+Staff take photos during the day and add them to the report the owner gets.
+
+![Photo album with six photos, five of them of dogs](../../assets/images/barkbase/photos.png)
+
+The till lists everything that has to be paid today, from any service.
+
+<div class="wide">
+
+![Till with twelve grooming and training bookings to collect, CHF 955 in total](../../assets/images/barkbase/till.png)
+
+</div>
+
+And the owner of the business can see how the month went.
+
+<div class="wide">
+
+![Analytics for one month with the value and number of bookings, and a revenue chart](../../assets/images/barkbase/analytics.png)
+
+</div>
+
+## For the dog owners
+
+Every business has its own address, logo and colors. Dog owners book, pay and update their dog's details from their phone.
 
 ![Customer page on a phone with the next visit, the dog, messages and package credits](../../assets/images/barkbase/portal.png)
 
-They can also write to an assistant, which knows the services, the prices and the free times. It prepares the booking, and the customer confirms it.
+They can also ask an AI assistant for a booking. It looks up the free times and prepares everything, but only the customer can confirm and pay.
 
 ![Chat where a customer asks for a full groom and gets four free times to choose from](../../assets/images/barkbase/chat.png)
 
 ## For us
 
-A new business signs up on its own and picks the modules it needs.
+A new business can sign up without talking to us, and picks the modules it needs.
 
 ![Sign-up page with the modules core, grooming and daycare, and the monthly total](../../assets/images/barkbase/modules.png)
 
-Behind that there's an admin for the Barkbase team, where we see every business, its plan and its support questions. I blurred the names of customers and the totals.
+We have our own admin to see every business, its plan and the questions it sends to support. I blurred the names and the totals.
 
-![Barkbase team admin with the menu of one test business open](../../assets/images/barkbase/superadmin-tenants.png)
+![Our admin with the menu of one test business open](../../assets/images/barkbase/superadmin-tenants.png)
 
 ![List of support questions, all of them answered](../../assets/images/barkbase/superadmin-support.png)
