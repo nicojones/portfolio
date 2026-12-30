@@ -6,7 +6,7 @@ I prefer to define myself for what I love, rather than what I do: my greatest pa
 
 After graduating Pure Mathematics in July 2013, I worked as a Full-stack web developer for a couple of years, first in Barcelona and later as freelance and abroad. In 2023 I joined Anarchy.AI (YCombinator W23) as founding engineer, where we taught LLMs to [use tools](/projects/ai-tools), and then Pulze.ai as principal engineer.
 
-Now I'm CTO at [Barkbase](https://barkbase.app). In my free time I still build things: [Margin](https://hellomargin.app), a chat assistant you text on WhatsApp and Telegram, [Pastificio](https://pastificio.app), a clipboard app, and a few [older projects](/projects).
+Now I build [Barkbase](https://barkbase.app). In my free time I still build things: [Margin](https://hellomargin.app), a chat assistant you text on WhatsApp and Telegram, [Pastificio](https://pastificio.app), a clipboard app, and a few [older projects](/projects).
 
 You can call me Fullstack Dev, or Senior Engineer, but I will probably not fit in any box: I program and optimise mine and other people's code, I automatise repetitive tasks and deployments, simplify workflows, coordinate team members, write tests and find bugs, have a very good eye for incoherent UX... in general: I will excel at what I do and reach out of my field, otherwise it may become boring and repetitive very quickly.
 

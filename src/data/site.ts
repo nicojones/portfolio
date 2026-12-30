@@ -1,8 +1,6 @@
 export const SITE = {
   name: "Nico Kupfer",
-  url: "https://nico.kupfer.es",
-  jobTitle: "Chief Technology Officer",
-  employer: { name: "Barkbase", url: "https://barkbase.app" }
+  url: "https://nico.kupfer.es"
 };
 
 /** Profiles that belong to Nico. Search engines use them to connect the pages. */

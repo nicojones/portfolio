@@ -6,9 +6,9 @@ import blog from "../assets/images/home/blog.png";
 import travel from "../assets/images/home/travel.png";
 
 export const HOME = {
-  title: "Nico Kupfer, CTO at Barkbase, developer and traveler",
+  title: "Nico Kupfer, developer and traveler",
   description:
-    "I'm Nico Kupfer, CTO at Barkbase near Zürich. Here you'll find the software I build, my hikes and races, and a few short stories.",
+    "I'm Nico Kupfer, a developer near Zürich. Here you'll find the software I build, my hikes and races, and a few short stories.",
   intro: "I build AI systems and web apps, and walk long distances."
 };
 
