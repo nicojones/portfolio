@@ -14,7 +14,10 @@ interface Props {
 const { section, post } = Astro.props;
 const { title, summary, description, image, imageAlt, background, text, link } = post.data;
 const { Content } = await render(post);
-const shared = await getImage({ src: image, width: 1200, height: 630, fit: "cover", format: "jpg", layout: "none" });
+// Small pictures are not enlarged, only cut to the same shape.
+const width = Math.min(1200, image.width, Math.floor((image.height * 1200) / 630));
+const height = Math.round((width * 630) / 1200);
+const shared = await getImage({ src: image, width, height, fit: "cover", format: "jpg", background: "#fff", layout: "none" });
 const hasStrava = post.body?.includes("strava-embed-placeholder");
 ---
 
@@ -22,7 +25,7 @@ const hasStrava = post.body?.includes("strava-embed-placeholder");
   title={`${title} by ${SITE.name}`}
   description={description}
   colors={{ background, text }}
-  image={{ src: shared.src, width: 1200, height: 630, alt: imageAlt }}
+  image={{ src: shared.src, width, height, alt: imageAlt }}
 >
   <div id="progress" aria-hidden="true"></div>
   <article class="row">
@@ -38,7 +41,7 @@ const hasStrava = post.body?.includes("strava-embed-placeholder");
         )}
       </Fragment>
     </BackTitle>
-    <div class="text">
+    <div class="text enter" style="--step:2">
       <Image
         class="main-image"
         src={image}

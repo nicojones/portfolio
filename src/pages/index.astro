@@ -37,7 +37,7 @@ const person = {
       <nav id="cards" aria-label="Pages">
         {
           CARDS.map((card, index) => (
-            <a class="card" href={card.url} {...(card.url.startsWith("http") && { target: "_blank", rel: "noopener" })}>
+            <a class="card enter" style={`--step:${index}`} href={card.url} {...(card.url.startsWith("http") && { target: "_blank", rel: "noopener" })}>
               <div class="content">
                 <Image
                   src={card.image}

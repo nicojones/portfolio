@@ -17,7 +17,7 @@ const LINES = [["web developer"], ["and", "+"], ["mathe\u00admatician", "teacher
     mainEntity: { "@type": "Person", "@id": `${SITE.url}/#nico`, name: SITE.name, url: `${SITE.url}/` }
   }}
 >
-  <h1 class="jumbo">
+  <h1 class="jumbo enter">
     {
       LINES.map((words, line) => (
         <span class="line">
@@ -30,7 +30,7 @@ const LINES = [["web developer"], ["and", "+"], ["mathe\u00admatician", "teacher
       ))
     }
   </h1>
-  <div class="row"><div class="text prose"><Content /></div></div>
+  <div class="row"><div class="text prose enter" style="--step:2"><Content /></div></div>
 </Layout>
 
 <script>

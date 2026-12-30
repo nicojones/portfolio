@@ -7,7 +7,7 @@ interface Props {
 const { href } = Astro.props;
 ---
 
-<header>
+<header class="enter">
   <h1 class="jumbo"><a href={href}><slot /></a></h1>
   <slot name="below" />
 </header>

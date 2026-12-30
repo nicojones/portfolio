@@ -9,7 +9,7 @@ export const HOME = {
   title: "Nico Kupfer, CTO at Barkbase, developer and traveler",
   description:
     "I'm Nico Kupfer, CTO at Barkbase near Zürich. Here you'll find the software I build, my hikes and races, and a few short stories.",
-  intro: "Nico Kupfer, CTO at Barkbase. I build AI systems and web apps, and walk long distances."
+  intro: "I build AI systems and web apps, and walk long distances."
 };
 
 export const CARDS = [

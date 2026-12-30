@@ -9,8 +9,16 @@
   --body-text: clamp(15px, calc(15px + 5 * (100vw - 400px) / 800), 20px);
 }
 
-@view-transition {
-  navigation: auto;
+/* Parts of a page slide in when it opens. All of it is over after 0.3 seconds. */
+.enter {
+  animation: enter 0.2s ease-out calc(var(--step, 0) * 20ms) backwards;
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    translate: -40px 0;
+  }
 }
 
 html {
@@ -172,9 +180,5 @@ img {
   ::after {
     animation: none !important;
     transition: none !important;
-  }
-
-  @view-transition {
-    navigation: none;
   }
 }

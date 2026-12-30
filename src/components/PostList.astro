@@ -19,7 +19,7 @@ const posts = (await getCollection(section)).sort((a, b) => a.data.order - b.dat
   <div class="row">
     {
       posts.map(({ id, data }, index) => (
-        <a class="text item" href={`/${section}/${id}`} style={`--color:${data.text};--background:${data.background}`}>
+        <a class="text item enter" href={`/${section}/${id}`} style={`--step:${Math.min(index + 1, 5)};--color:${data.text};--background:${data.background}`}>
           <div class="words">
             <h2>{data.title}</h2>
             <small>{data.summary}</small>
