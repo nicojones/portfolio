@@ -1,6 +1,6 @@
 ## About
 
-### I am a curious web developer and mathematician. A generalist with passion for a wide range of topics and disciplines.
+### I am a curious AI engineer and mathematician. A generalist with passion for a wide range of topics and disciplines.
 
 I prefer to define myself for what I love, rather than what I do: my greatest passions are Mathematics, Education, Languages and Travel. Constantly curious and learning new skills I remind myself that we define ourselves by who we want to be.
 
