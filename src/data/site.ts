@@ -16,7 +16,7 @@ export const SECTIONS: Record<Section, { title: string; pageTitle: string; descr
   projects: {
     title: "Portfolio",
     pageTitle: "Portfolio",
-    description: "Software Nico Kupfer has built: AI tools, a travel blog, a desktop app, travel maps and canvas experiments."
+    description: "Software Nico Kupfer has built: AI tools, a breath-hold trainer, a travel blog, a desktop app, travel maps and canvas experiments."
   },
   art: {
     title: "Personal projects",

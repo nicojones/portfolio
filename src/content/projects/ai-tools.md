@@ -6,7 +6,7 @@ image: ../../assets/images/chatdev/sequoia.png
 imageAlt: "Sequoia's LLM API stack chart, with Anarchy circled under Frameworks"
 background: "#3498db"
 text: white
-order: 2
+order: 3
 ---
 
 ## The Idea
