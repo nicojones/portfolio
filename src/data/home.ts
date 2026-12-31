@@ -6,10 +6,10 @@ import blog from "../assets/images/home/blog.png";
 import travel from "../assets/images/home/travel.png";
 
 export const HOME = {
-  title: "Nico Kupfer, developer and traveler",
+  title: "Nico Kupfer, AI engineer and traveler",
   description:
-    "I'm Nico Kupfer, a developer near Zürich. Here you'll find the software I build, my hikes and races, and a few short stories.",
-  intro: "I build AI systems and web apps, and walk long distances."
+    "I'm Nico Kupfer, an AI engineer near Zürich. Here you'll find the software I build, my hikes and races, and a few short stories.",
+  intro: "AI engineer and traveler. I build AI systems and web apps, and walk long distances."
 };
 
 export const CARDS = [
