@@ -126,6 +126,12 @@ img {
   width: auto;
 }
 
+/* Screens of a phone app, large enough to read on a phone too. */
+.prose .phone img {
+  max-height: none;
+  width: min(300px, 100%);
+}
+
 .prose iframe {
   border: 0;
   display: block;
